@@ -1,0 +1,4 @@
+# /etc/sudoers.d/ap2cloud - lets the certificate deploy hook (run by acme.sh as the service user)
+# restart the service without a password. Install with: visudo -cf /etc/sudoers.d/ap2cloud
+ap2cloud ALL=(root) NOPASSWD: /bin/systemctl restart ap2cloud.service
+

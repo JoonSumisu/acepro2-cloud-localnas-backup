@@ -1,0 +1,18 @@
+[Unit]
+Description=Ace Pro 2 fake cloud (ap2cloud) - Insta360 cloud backup interception
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/opt/acepro2-cloud
+
+[Service]
+Type=simple
+# Create this user or replace it with any unprivileged account that can write to /opt/acepro2-cloud.
+User=ap2cloud
+Group=ap2cloud
+ExecStart=/usr/bin/python3 /opt/acepro2-cloud/server/fake_cloud.py --config /opt/acepro2-cloud/server/config.json
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+

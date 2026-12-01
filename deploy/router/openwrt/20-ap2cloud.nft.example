@@ -1,0 +1,14 @@
+# /etc/nftables.d/20-ap2cloud.nft - included inside table inet fw4 by fw4.
+# Replace ALIAS_IP (free address on the LAN, used as the fake cloud's IP),
+# BACKEND_IP and BACKEND_PORT (host + https_port running fake_cloud.py).
+#
+# Camera resolves service-cloud-test.insta360.com -> ALIAS_IP (dnsmasq) and connects to
+# ALIAS_IP:443. dstnat sends it to the backend; srcnat makes the backend's replies come
+# back through the router so the camera sees them from ALIAS_IP (hairpin on one LAN).
+chain dstnat {
+    iifname "br-lan" ip daddr ALIAS_IP tcp dport 443 dnat ip to BACKEND_IP:BACKEND_PORT
+}
+chain srcnat {
+    oifname "br-lan" ip daddr BACKEND_IP tcp dport BACKEND_PORT snat ip to ALIAS_IP
+}
+

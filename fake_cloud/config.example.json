@@ -1,0 +1,18 @@
+{
+  "https_port": 8443,
+  "http_port": 8080,
+  "oss_url_base": "https://cam.example.com",
+  "concurrency": 2,
+  "urlinfo_format": "array",
+  "save_requests": true,
+  "item_info_with_urls": true,
+  "part_size": 8388608,
+  "oss_url_query": "",
+  "skip_ext": [".lrv"],
+  "uploaded_list_mode": "empty",
+  "data_dir": "/opt/acepro2-cloud",
+  "log_dir": "/opt/acepro2-cloud/logs",
+  "cert": "/opt/acepro2-cloud/server/certs/fullchain2.pem",
+  "key": "/opt/acepro2-cloud/server/certs/key.pem"
+}
+

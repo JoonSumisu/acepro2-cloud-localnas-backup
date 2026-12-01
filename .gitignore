@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.cer
+server/config.json
+logs/
+parts/
+state/
+files/
+meta/
+*.pcap
+*.log
+*.bin
+*.elf
+
